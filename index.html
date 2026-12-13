@@ -80,6 +80,7 @@ html.m .master-head h2 { font-size: 1.3rem; }
 .mine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 html.m .mine, .mine.one { grid-template-columns: 1fr; }
 .bike { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.1rem; }
+#gs-card { border-radius: 22px; padding: 1.25rem; }
 .bike h3 { margin: 0 0 0.2rem; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
 .bike h3 .tag { font-size: 0.7rem; font-weight: 700; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--brand); color: #fff; }
 .bike .bs { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
@@ -231,7 +232,6 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
       <p class="chip-title">Popular groupsets</p>
       <div class="chips" id="gs-chips"></div>
     </div>
-    <div class="bike" id="gs-card" hidden></div>
   </section>
 
   <section class="card filters no-print" aria-label="Filter" id="flt-view">
@@ -257,6 +257,7 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
     </div>
   </section>
 
+  <section class="bike" id="gs-card" aria-label="Groupset torques" hidden></section>
   <div class="results" id="results"></div>
   </div>
 
@@ -671,9 +672,9 @@ function renderGs() {
   const list = GS.filter(x => x[1] === st.brand);
   const g = list.find(x => x[0] === st.gs);
   $('gs-chips').innerHTML = list.map(x => '<button type="button" class="chip' + (x === g ? ' on' : '') + '" data-gs="' + x[0] + '" aria-pressed="' + (x === g) + '" aria-controls="gs-card">' + esc(x[2]) + '</button>').join('');
-  $('gs-card').hidden = !g;
+  $('gs-card').hidden = !g; $('results').hidden = !!g;
   if (!g) { $('gs-card').innerHTML = ''; return; }
-  $('gs-card').innerHTML = '<div class="gs-head"><div><h3>' + esc((g[1] === 'sram' ? 'SRAM ' : 'Shimano ') + g[2]) + '<span class="tag">' + esc(g[3]) + '</span></h3><div class="bs">' + esc(g[4]) + '</div></div><button type="button" class="gs-x" id="gs-close" aria-label="Close groupset card">&times;</button></div><ul>' +
+  $('gs-card').innerHTML = '<div class="gs-head"><div><h3>' + esc((g[1] === 'sram' ? 'SRAM ' : 'Shimano ') + g[2]) + '<span class="tag">' + esc(g[3]) + '</span></h3><div class="bs">' + esc(g[4]) + '</div></div><button type="button" class="btn" id="gs-close">Reset</button></div><ul>' +
     g[5].map(p => {
       const r = D.find(r => r[0] === g[1] && r[2] === p[0] && r[4] === p[1] && r[7].includes(p[2]));
       if (!r) return '';
@@ -706,9 +707,10 @@ $('src-list').innerHTML = Object.entries(SRC).map(([k, s]) => '<li id="src-' + k
 document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.brand = b.dataset.brand; st.group = 'all'; st.cat = 'all'; st.gs = ''; render(); });
 document.querySelectorAll('.modesw').forEach(m => m.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.unit = b.dataset.unit; render(); }));
 $('gs-view').addEventListener('click', e => {
-  if (e.target.closest('#gs-close')) { const id = st.gs; st.gs = ''; render(); const c = document.querySelector('[data-gs="' + id + '"]'); if (c) c.focus(); return; }
   const b = e.target.closest('[data-gs]'); if (!b) return; st.gs = st.gs === b.dataset.gs ? '' : b.dataset.gs; render();
+  if (st.gs) { const r = $('gs-card').getBoundingClientRect(); if (r.top > innerHeight - 120 || r.top < 0) $('gs-card').scrollIntoView({ behavior: smooth(), block: 'start' }); }
 });
+$('gs-card').addEventListener('click', e => { if (e.target.closest('#gs-close')) { const id = st.gs; st.gs = ''; render(); const c = document.querySelector('[data-gs="' + id + '"]'); if (c) c.focus(); } });
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const goResults = () => { const el = document.querySelector('#results .cat'); if (el) el.scrollIntoView({ behavior: smooth(), block: 'start' }); };
 $('q-go').addEventListener('click', goResults);
@@ -722,9 +724,9 @@ $('results').addEventListener('click', e => {
   const a = li.querySelector('a'); if (a) a.focus({ preventScroll: true });
 });
 window.addEventListener('hashchange', () => { if (location.hash !== '#' + hashOf() && readHash()) { $('q').value = ''; st.q = ''; $('q-clr').hidden = true; render(); } });
-$('groups').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.group = b.dataset.g; render(); });
-$('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.c; render(); });
-$('q').addEventListener('input', e => { st.q = e.target.value.trim(); $('q-clr').hidden = !st.q; render(); });
+$('groups').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.group = b.dataset.g; st.gs = ''; render(); });
+$('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.c; st.gs = ''; render(); });
+$('q').addEventListener('input', e => { st.q = e.target.value.trim(); st.gs = ''; $('q-clr').hidden = !st.q; render(); });
 $('q-clr').addEventListener('click', () => { st.q = ''; $('q').value = ''; $('q-clr').hidden = true; render(); $('q').focus(); });
 $('results').addEventListener('click', e => { if (e.target.id === 'reset') { st.q = ''; st.cat = 'all'; st.group = 'all'; $('q').value = ''; $('q-clr').hidden = true; render(); } });
 

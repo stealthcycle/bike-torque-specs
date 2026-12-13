@@ -27,13 +27,14 @@ html { color-scheme: light; } html.dark { color-scheme: dark; }
 @media (min-width: 701px) { html:not(.m) { font-size: 17.5px; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 button { font-family: inherit; }
+.wrap-in { display: flex; flex-direction: column; gap: inherit; }
 .wrap { max-width: 80rem; margin: 0 auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
 html.m .wrap { max-width: 30rem; padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem 2rem; gap: 1rem; }
 :focus-visible { outline: 3px solid rgba(47,91,234,.45); outline-offset: 2px; }
 
 /* Header */
 header.banner { background: var(--banner); color: var(--banner-ink); box-shadow: inset 0 0 0 1px var(--banner-line); border-radius: 18px; padding: 0.7rem 1rem; display: flex; align-items: center; gap: 0.85rem; }
-.banner-art { height: 3.7rem; width: auto; flex: none; }
+.banner-art { height: 3.2rem; width: auto; flex: none; }
 .banner-text { flex: 1 1 auto; }
 .banner h1 { margin: 0; font-size: clamp(1.2rem, 0.95rem + 0.9vw, 1.65rem); font-weight: 700; line-height: 1.08; color: var(--banner-ink); }
 .banner p { margin: 0.15rem 0 0; font-size: 0.82rem; line-height: 1.3; color: rgba(11,42,91,.78); }
@@ -49,13 +50,13 @@ html.m .banner-actions button { width: 2.3rem; height: 2.3rem; padding: 0; justi
 html.m .banner-actions .lbl { display: none; }
 
 /* Brand tabs: pill switch */
-nav.tabs { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; box-shadow: 0 1px 2px rgba(20,30,60,.05), 0 12px 28px -16px rgba(20,30,60,.2); }
+nav.tabs { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; box-shadow: 0 1px 2px rgba(20,30,60,.05), 0 12px 28px -16px rgba(20,30,60,.2); }
 .dark nav.tabs { box-shadow: none; }
 nav.tabs button { border: 0; border-radius: 999px; padding: 0.7rem 1rem; font-size: 0.95rem; font-weight: 600; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; }
 nav.tabs button:hover { background: var(--sub); color: var(--ink); }
 nav.tabs button[aria-selected="true"] { background: var(--brand); color: #fff; }
 nav.tabs svg { width: 1.2rem; height: 1.2rem; }
-html.m nav.tabs { position: sticky; top: calc(0.5rem + env(safe-area-inset-top)); z-index: 50; border-radius: 18px; }
+html.m nav.tabs { border-radius: 18px; }
 html.m nav.tabs button { border-radius: 15px; font-size: 0.85rem; }
 
 /* Cards */
@@ -85,8 +86,17 @@ html.m .mine, .mine.one { grid-template-columns: 1fr; }
 .bike ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
 html.m .bike ul { columns: 1; }
 .bike li { break-inside: avoid; }
-.gs-pick { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
-.gs-pick .chip-title { margin-top: 0.3rem; }
+.gsec { display: flex; flex-direction: column; gap: 0.9rem; }
+.gsec .chip-title { margin: 0; }
+.gs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+.gs-x { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line); background: var(--sub); color: var(--ink); font-size: 1.2rem; cursor: pointer; flex: none; }
+.qcount { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.qcount[hidden] { display: none; }
+.qcount button { border: 0; background: none; color: var(--hl); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0.4rem 0; }
+.stag { margin-top: 0.3rem; border: 1px solid var(--line); background: var(--sub); color: var(--muted); border-radius: 999px; font: inherit; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.55rem; cursor: pointer; margin-right: 0.3rem; }
+.stag:hover { color: var(--ink); border-color: var(--brand); }
+details.srcs li.flash { background: color-mix(in srgb, #f59e0b 25%, transparent); border-radius: 6px; }
+details.srcs li b { margin-right: 0.35rem; }
 [hidden] { display: none !important; }
 .bike li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; padding: 0.5rem 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
 .bike li:first-child { border-top: 0; }
@@ -113,6 +123,8 @@ html.m .bike ul { columns: 1; }
 .chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 0.45rem 0.8rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; min-height: 2.5rem; display: inline-flex; align-items: center; gap: 0.4rem; }
 .chip:hover { border-color: var(--brand); }
 .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip.on::before { content: "\2713"; font-weight: 800; }
+.chip.on .dot { display: none; }
 .chip .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--k); }
 .chip.on .dot { background: #fff; }
 .chip .n { font-weight: 600; font-size: 0.72rem; opacity: 0.7; }
@@ -209,27 +221,17 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
   </header>
 
   <nav class="tabs no-print" role="tablist" aria-label="Brand">
-    <button type="button" role="tab" id="tab-shimano" data-brand="shimano" aria-selected="true">Shimano</button>
-    <button type="button" role="tab" id="tab-sram" data-brand="sram" aria-selected="false">SRAM</button>
-    <button type="button" role="tab" id="tab-groups" data-brand="groups" aria-selected="false">Groupsets</button>
+    <button type="button" role="tab" id="tab-shimano" data-brand="shimano" aria-selected="true" aria-controls="panel">Shimano</button>
+    <button type="button" role="tab" id="tab-sram" data-brand="sram" aria-selected="false" aria-controls="panel">SRAM</button>
   </nav>
 
-  <section class="master" aria-label="Groupsets" id="gs-view" hidden>
-    <div class="master-head">
-      <div>
-        <h2 id="gs-title">Groupsets</h2>
-        <div class="sub" id="gs-sub">Pick a groupset to see its key torques</div>
-      </div>
-      <div class="modesw no-print" role="group" aria-label="Units">
-        <button type="button" data-unit="nm" aria-pressed="true">N·m</button>
-        <button type="button" data-unit="inlb" aria-pressed="false">in-lb</button>
-      </div>
+  <div id="panel" role="tabpanel" aria-labelledby="tab-shimano" class="wrap-in">
+  <section class="card gsec" aria-label="Popular groupsets" id="gs-view">
+    <div>
+      <p class="chip-title">Popular groupsets</p>
+      <div class="chips" id="gs-chips"></div>
     </div>
-    <div class="gs-pick no-print">
-      <p class="chip-title">Shimano</p><div class="chips" id="gs-shimano"></div>
-      <p class="chip-title">SRAM</p><div class="chips" id="gs-sram"></div>
-    </div>
-    <div class="bike" id="gs-card"></div>
+    <div class="bike" id="gs-card" hidden></div>
   </section>
 
   <section class="card filters no-print" aria-label="Filter" id="flt-view">
@@ -244,6 +246,7 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
         <button type="button" data-unit="inlb" aria-pressed="false">in-lb</button>
       </div>
     </div>
+    <div class="qcount" id="q-count" aria-live="polite" hidden><span id="q-n"></span><button type="button" id="q-go">Show results</button></div>
     <div>
       <p class="chip-title">Range</p>
       <div class="chips scroll" id="groups"></div>
@@ -255,11 +258,12 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
   </section>
 
   <div class="results" id="results"></div>
+  </div>
 
   <section class="card">
     <details class="srcs">
       <summary>Sources and notes</summary>
-      <p class="note" style="margin-top:.7rem">Every value comes from one of the manufacturer documents below. Shimano gives most values as a range: aim for the middle. SRAM gives a single value. If a bolt, frame, stem or seatpost has a lower limit printed on it, that limit wins. Values checked December 2026; makers change specs, so check the current document for a new part.</p>
+      <p class="note" style="margin-top:.7rem">Every value comes from one of the manufacturer documents below. Shimano gives most values as a range: aim for the middle. SRAM gives a single value. If a bolt, frame, stem or seatpost has a lower limit printed on it, that limit wins. Values checked against these documents in December 2026; makers change specs, so check the current document for a new part.</p>
       <ol id="src-list"></ol>
     </details>
   </section>
@@ -275,10 +279,10 @@ html.m .wxm-panel { padding: 1.1rem 1.25rem 1.25rem; }
     <div class="wxm-head"><h3 id="howto-title">How to use</h3><button class="wxm-close" type="button" aria-label="Close">&times;</button></div>
     <div class="howto-copy">
       <ol class="howto-steps">
-        <li><strong>Pick the brand</strong> with the Shimano or SRAM tab at the top, or open <strong>Groupsets</strong> for a one-card summary of a popular groupset like Ultegra or Force AXS.</li>
+        <li><strong>Pick the brand</strong> with the Shimano or SRAM tab at the top. Tap a <strong>popular groupset</strong>, like Ultegra or Force AXS, for a one-card summary of its key torques.</li>
         <li><strong>Narrow it down</strong> by range (road, gravel, MTB) and by part, or type in the search box. Model numbers work too, like R8170 or M8100.</li>
         <li><strong>Read the big number</strong> on the right of each row. Switch between N·m and in-lb at the top if your wrench reads in inch-pounds.</li>
-        <li><strong>Sources</strong> for every value are listed once, at the bottom of the page.</li>
+        <li><strong>Sources</strong> are listed once, at the bottom. Tap the small source tag on any row to jump to its document.</li><li><strong>Share a view</strong> by copying the page address: it keeps the brand, range, part or groupset you have open.</li>
       </ol>
       <p class="howto-h">Good practice</p>
       <p>Shimano ranges: aim for the middle. Grease threads unless the manual says threadlock or dry. Use carbon assembly paste on carbon clamp areas. Tighten multi-bolt parts (rotors, chainrings, stem faceplates) in a cross pattern, in small steps.</p>
@@ -446,9 +450,9 @@ const GROUPS = { shimano: [['all','All'],['road','Road'],['gravel','Gravel'],['m
 const GLABEL = { road: 'Road', gravel: 'Gravel', mtb: 'MTB' };
 const NM_INLB = 8.8507;
 
-let st = { brand: 'shimano', group: 'all', cat: 'all', unit: 'nm', q: '', gs: 'ultegra' };
-try { const s = JSON.parse(localStorage.getItem('torqueState') || '{}'); if (s.brand) st.brand = s.brand; if (s.unit) st.unit = s.unit; if (s.gs) st.gs = s.gs; } catch (e) {}
-const save = () => { try { localStorage.setItem('torqueState', JSON.stringify({ brand: st.brand, unit: st.unit, gs: st.gs })); } catch (e) {} };
+let st = { brand: 'shimano', group: 'all', cat: 'all', unit: 'nm', q: '', gs: '' };
+try { const s = JSON.parse(localStorage.getItem('torqueState') || '{}'); if (s.brand === 'shimano' || s.brand === 'sram') st.brand = s.brand; if (s.unit) st.unit = s.unit; } catch (e) {}
+const save = () => { try { localStorage.setItem('torqueState', JSON.stringify({ brand: st.brand, unit: st.unit })); } catch (e) {} };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -488,26 +492,30 @@ function merge(rs) {
   rs.forEach(r => {
     const k = [r[2], r[3], r[4], r[5], r[6]].join('|');
     const g = r[1].split(' ').map(x => GLABEL[x]).join(' + ');
-    if (idx[k] === undefined) { idx[k] = out.length; out.push({ r: r, groups: r[1].split(' '), models: [[g, r[7]]], notes: r[9] ? [r[9]] : [] }); }
-    else { const m = out[idx[k]]; r[1].split(' ').forEach(x => { if (!m.groups.includes(x)) m.groups.push(x); }); m.models.push([g, r[7]]); if (r[9] && !m.notes.includes(r[9])) m.notes.push(r[9]); }
+    if (idx[k] === undefined) { idx[k] = out.length; out.push({ r: r, groups: r[1].split(' '), models: [[g, r[7]]], notes: r[9] ? [r[9]] : [], srcs: [r[8]] }); }
+    else { const m = out[idx[k]]; r[1].split(' ').forEach(x => { if (!m.groups.includes(x)) m.groups.push(x); }); m.models.push([g, r[7]]); if (r[9] && !m.notes.includes(r[9])) m.notes.push(r[9]); if (!m.srcs.includes(r[8])) m.srcs.push(r[8]); }
   });
   return out;
 }
 function renderResults() {
   const rs = rowsFor(st.brand, st.group).filter(r => (st.cat === 'all' || r[2] === st.cat) && match(r));
   if (!rs.length) {
+    $('q-count').hidden = !st.q; $('q-n').textContent = 'No values match'; $('q-go').hidden = true;
     $('results').innerHTML = '<div class="card empty"><p>Nothing matches that search.</p><button type="button" class="btn" id="reset">Clear filters</button></div>';
     return;
   }
   const all = merge(rs);
+  $('q-go').hidden = false;
+  $('q-count').hidden = !st.q; $('q-n').textContent = all.length + (all.length === 1 ? ' value matches' : ' values match');
   $('results').innerHTML = CATS.filter(c => all.some(m => m.r[2] === c[0])).map(c => {
     const list = all.filter(m => m.r[2] === c[0]);
     return '<section class="card cat" id="cat-' + c[0] + '" style="--k:' + c[2] + '"><div class="hrow"><span class="hico">' + ico(c[3]) + '</span><h2>' + c[1] + '</h2><span class="cnt">' + list.length + (list.length === 1 ? ' value' : ' values') + '</span></div><ul class="rows">' +
       list.map(m => {
         const r = m.r, g = m.groups.map(x => GLABEL[x]).join(' + ');
+        const every = GROUPS[st.brand].slice(1).every(x => m.groups.includes(x[0]));
         const models = m.models.length > 1 ? m.models.map(x => '<div class="rm"><b>' + esc(x[0]) + ':</b> ' + hl(x[1]) + '</div>').join('') : '<div class="rm">' + hl(m.models[0][1]) + '</div>';
-        return '<li class="row"><div><div class="rb">' + hl(r[3]) + ': ' + hl(r[4]) + (st.group === 'all' ? '<span class="grp">' + g + '</span>' : '') + '</div>' +
-          models + m.notes.map(n => '<div class="rn">' + hl(n) + '</div>').join('') + '</div>' +
+        return '<li class="row"><div><div class="rb">' + hl(r[3]) + ': ' + hl(r[4]) + (st.group === 'all' && !every ? '<span class="grp">' + g + '</span>' : '') + '</div>' +
+          models + m.notes.map(n => '<div class="rn">' + hl(n) + '</div>').join('') + '<div>' + m.srcs.map(k => '<button type="button" class="stag" data-src="' + k + '" title="' + esc(SRC[k][0]) + '">Source ' + k + '</button>').join('') + '</div></div>' +
           '<div class="tq"><b>' + tq(r[5], r[6]) + '</b><span>' + ulabel() + '</span></div></li>';
       }).join('') + '</ul></section>';
   }).join('');
@@ -660,11 +668,12 @@ const GS = [
     ['pedal','Pedal into SRAM crank arm','SRAM','Pedals']]]
 ];
 function renderGs() {
-  const g = GS.find(x => x[0] === st.gs) || GS[1];
-  ['shimano','sram'].forEach(br => {
-    $('gs-' + br).innerHTML = GS.filter(x => x[1] === br).map(x => '<button type="button" class="chip' + (x === g ? ' on' : '') + '" data-gs="' + x[0] + '" aria-pressed="' + (x === g) + '">' + esc(x[2]) + '</button>').join('');
-  });
-  $('gs-card').innerHTML = '<h3>' + esc((g[1] === 'sram' ? 'SRAM ' : 'Shimano ') + g[2]) + '<span class="tag">' + esc(g[3]) + '</span></h3><div class="bs">' + esc(g[4]) + '</div><ul>' +
+  const list = GS.filter(x => x[1] === st.brand);
+  const g = list.find(x => x[0] === st.gs);
+  $('gs-chips').innerHTML = list.map(x => '<button type="button" class="chip' + (x === g ? ' on' : '') + '" data-gs="' + x[0] + '" aria-pressed="' + (x === g) + '" aria-controls="gs-card">' + esc(x[2]) + '</button>').join('');
+  $('gs-card').hidden = !g;
+  if (!g) { $('gs-card').innerHTML = ''; return; }
+  $('gs-card').innerHTML = '<div class="gs-head"><div><h3>' + esc((g[1] === 'sram' ? 'SRAM ' : 'Shimano ') + g[2]) + '<span class="tag">' + esc(g[3]) + '</span></h3><div class="bs">' + esc(g[4]) + '</div></div><button type="button" class="gs-x" id="gs-close" aria-label="Close groupset card">&times;</button></div><ul>' +
     g[5].map(p => {
       const r = D.find(r => r[0] === g[1] && r[2] === p[0] && r[4] === p[1] && r[7].includes(p[2]));
       if (!r) return '';
@@ -672,19 +681,47 @@ function renderGs() {
       return '<li style="--k:' + c[2] + '"><span class="bn">' + esc(p[3]) + '<small>' + c[1] + '</small>' + (p[5] ? '<span class="nt">' + esc(p[5]) + '</span>' : '') + '</span><b>' + tq(v[0], v[1]) + '<small>' + ulabel() + '</small></b></li>';
     }).join('') + '</ul>';
 }
+// Links: #shimano, #sram-mtb, #shimano-road-brake, #gs-ultegra
+const hashOf = () => st.gs ? 'gs-' + st.gs : [st.brand, st.group !== 'all' ? st.group : '', st.cat !== 'all' ? st.cat : ''].filter(Boolean).join('-');
+function readHash() {
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if (!h) return false;
+  if (h.startsWith('gs-')) { const g = GS.find(x => x[0] === h.slice(3)); if (!g) return false; st.brand = g[1]; st.gs = g[0]; st.group = 'all'; st.cat = 'all'; return true; }
+  const t = h.split('-');
+  if (t[0] !== 'shimano' && t[0] !== 'sram') return false;
+  st.brand = t[0]; st.gs = ''; st.group = 'all'; st.cat = 'all';
+  t.slice(1).forEach(x => { if (GROUPS[st.brand].some(g => g[0] === x)) st.group = x; else if (CATS.some(c => c[0] === x)) st.cat = x; });
+  return true;
+}
 function render() {
-  const gv = st.brand === 'groups';
-  $('gs-view').hidden = !gv; $('flt-view').hidden = gv; $('results').hidden = gv;
-  renderTabs();
-  if (gv) renderGs(); else { renderChips(); renderResults(); }
+  renderTabs(); renderGs(); renderChips(); renderResults();
+  $('panel').setAttribute('aria-labelledby', 'tab-' + st.brand);
+  const h = '#' + hashOf();
+  if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
   save();
 }
 
-$('src-list').innerHTML = Object.values(SRC).map(s => '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>').join('');
+$('src-list').innerHTML = Object.entries(SRC).map(([k, s]) => '<li id="src-' + k + '"><b>' + k + '</b><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>').join('');
 
-document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.brand = b.dataset.brand; st.group = 'all'; st.cat = 'all'; render(); });
+document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.brand = b.dataset.brand; st.group = 'all'; st.cat = 'all'; st.gs = ''; render(); });
 document.querySelectorAll('.modesw').forEach(m => m.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.unit = b.dataset.unit; render(); }));
-document.querySelector('.gs-pick').addEventListener('click', e => { const b = e.target.closest('[data-gs]'); if (!b) return; st.gs = b.dataset.gs; render(); });
+$('gs-view').addEventListener('click', e => {
+  if (e.target.closest('#gs-close')) { const id = st.gs; st.gs = ''; render(); const c = document.querySelector('[data-gs="' + id + '"]'); if (c) c.focus(); return; }
+  const b = e.target.closest('[data-gs]'); if (!b) return; st.gs = st.gs === b.dataset.gs ? '' : b.dataset.gs; render();
+});
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const goResults = () => { const el = document.querySelector('#results .cat'); if (el) el.scrollIntoView({ behavior: smooth(), block: 'start' }); };
+$('q-go').addEventListener('click', goResults);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('q').blur(); goResults(); } });
+$('results').addEventListener('click', e => {
+  const t = e.target.closest('.stag'); if (!t) return;
+  const d = document.querySelector('details.srcs'); d.open = true;
+  const li = $('src-' + t.dataset.src); if (!li) return;
+  li.scrollIntoView({ behavior: smooth(), block: 'center' });
+  li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1600);
+  const a = li.querySelector('a'); if (a) a.focus({ preventScroll: true });
+});
+window.addEventListener('hashchange', () => { if (location.hash !== '#' + hashOf() && readHash()) { $('q').value = ''; st.q = ''; $('q-clr').hidden = true; render(); } });
 $('groups').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.group = b.dataset.g; render(); });
 $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.c; render(); });
 $('q').addEventListener('input', e => { st.q = e.target.value.trim(); $('q-clr').hidden = !st.q; render(); });
@@ -705,9 +742,18 @@ const openM = () => { modal.hidden = false; modal.querySelector('.wxm-close').fo
 const closeM = () => { modal.hidden = true; $('btn-howto').focus(); };
 $('btn-howto').addEventListener('click', openM);
 modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.wxm-close')) closeM(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeM(); if (e.key === '/' && document.activeElement !== $('q') && modal.hidden) { e.preventDefault(); $('q').focus(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && !modal.hidden) {
+    const f = [...modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')];
+    const first = f[0], last = f[f.length - 1];
+    if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  if (e.key === 'Escape' && !modal.hidden) closeM(); if (e.key === '/' && document.activeElement !== $('q') && modal.hidden) { e.preventDefault(); $('q').focus(); } });
 
 $('foot-year').textContent = new Date().getFullYear();
+readHash();
 render();
 }
 </script>
